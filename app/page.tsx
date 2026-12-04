@@ -1,69 +1,59 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link";
+import ProductCard from "./components/ProductCard";
+import { products } from "./data/products";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main>
+      <header className="site-header">
+        <Link className="brand" href="/">
+          <span aria-hidden="true" className="brand-mark">S</span>
+          ShipYard
+        </Link>
+        <span className="header-note">Gear for wherever you&apos;re headed</span>
+      </header>
+      <section className="hero">
+        <div className="hero-copy">
+          <p className="eyebrow">New season gear</p>
+          <h1>Build. Run. Explore.</h1>
+          <p className="hero-description">
+            Find the gear that keeps up with you, from trail shoes to pocket cameras.
           </p>
+          <a className="hero-link" href="#products">Explore the collection <span aria-hidden="true">↓</span></a>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div aria-hidden="true" className="hero-art">
+          <span className="hero-orbit hero-orbit-one" />
+          <span className="hero-orbit hero-orbit-two" />
+          <span className="hero-product">👟</span>
+          <span className="hero-sparkle">✳</span>
         </div>
-      </main>
-    </div>
+      </section>
+      <section aria-label="Catalog summary" className="catalog-stats">
+        <div><strong>{products.length}</strong><span>Products</span></div>
+        <div><strong>{new Set(products.map((product) => product.category)).size}</strong><span>Categories</span></div>
+        <div><strong>4.5<span className="stat-star">★</span></strong><span>Avg. rating</span></div>
+      </section>
+      <section className="catalog" id="products">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Made for your next</p>
+            <h2>All products</h2>
+          </div>
+          <span className="item-count">{products.length} items</span>
+        </div>
+        <div className="product-grid">
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </section>
+      <footer className="site-footer">
+        <Link className="brand" href="/">
+          <span aria-hidden="true" className="brand-mark">S</span>
+          ShipYard
+        </Link>
+        <span>Good gear. Great journeys.</span>
+      </footer>
+    </main>
   );
 }
