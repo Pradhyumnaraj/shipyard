@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import ProductCard from "./components/ProductCard";
 import { products } from "./data/products";
@@ -31,7 +32,15 @@ export default function Home() {
         <div aria-hidden="true" className="hero-art">
           <span className="hero-orbit hero-orbit-one" />
           <span className="hero-orbit hero-orbit-two" />
-          <span className="hero-product">👟</span>
+          <Image
+            alt=""
+            className="hero-product-image"
+            height={900}
+            priority
+            sizes="(max-width: 700px) 200px, 30vw"
+            src={products[0].image}
+            width={900}
+          />
           <span className="hero-sparkle">✳</span>
         </div>
       </section>

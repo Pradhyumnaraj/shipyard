@@ -165,12 +165,16 @@ button {
   border-color: #d2d7c8;
 }
 
-.hero-product {
+.hero-product-image {
   position: relative;
   z-index: 1;
-  font-size: clamp(100px, 17vw, 188px);
+  width: clamp(170px, 26vw, 280px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
   filter: drop-shadow(0 26px 18px #364d3c25);
   transform: rotate(-18deg);
+  object-fit: cover;
 }
 
 .hero-sparkle {
@@ -635,6 +639,115 @@ button {
   line-height: 1.7;
 }
 
+.loading-page {
+  min-height: 100vh;
+}
+
+.loading-catalog {
+  margin-top: 54px;
+}
+
+.loading-catalog h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 550;
+  letter-spacing: -0.06em;
+}
+
+.loading-card {
+  overflow: hidden;
+  border: 1px solid #e4e3db;
+  border-radius: 6px;
+  background: #fbfaf6;
+}
+
+.loading-art,
+.loading-lines span {
+  background: linear-gradient(100deg, #e8e8df 25%, #f2f1e9 45%, #e8e8df 65%);
+  background-size: 250% 100%;
+  animation: loading-shimmer 1.6s ease-in-out infinite;
+}
+
+.loading-art {
+  height: 205px;
+}
+
+.loading-lines {
+  display: grid;
+  padding: 18px;
+  gap: 12px;
+}
+
+.loading-lines span {
+  height: 11px;
+  border-radius: 4px;
+}
+
+.loading-lines span:nth-child(2) {
+  width: 72%;
+}
+
+.loading-lines span:nth-child(3) {
+  width: 44%;
+}
+
+.error-page {
+  display: grid;
+  min-height: 100vh;
+  padding: 32px;
+  place-items: center;
+}
+
+.error-content {
+  width: min(100%, 520px);
+}
+
+.error-content h1 {
+  margin: 0;
+  font-size: clamp(38px, 6vw, 60px);
+  font-weight: 550;
+  letter-spacing: -0.07em;
+  line-height: 1;
+}
+
+.error-content > p:not(.eyebrow) {
+  margin: 20px 0 28px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.error-content .error-reference {
+  margin: -14px 0 24px;
+  font-size: 11px;
+}
+
+.error-retry {
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 3px;
+  color: white;
+  background: var(--green);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.error-retry:hover {
+  background: #263f32;
+}
+
+@keyframes loading-shimmer {
+  to {
+    background-position: -250% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-art,
+  .loading-lines span {
+    animation: none;
+  }
+}
+
 @media (max-width: 700px) {
   .site-header,
   .site-footer,
@@ -681,8 +794,8 @@ button {
     height: 205px;
   }
 
-  .hero-product {
-    font-size: 100px;
+  .hero-product-image {
+    width: 150px;
   }
 
   .hero-orbit {
